@@ -48,23 +48,15 @@ reference of what it expects to find.
 |:--|:--|
 | CPU | AMD Ryzen 7 5700X, 8c/16t, AM4, **no integrated graphics** |
 | Motherboard | ASUS TUF Gaming B550M-PLUS (mATX, B550) — x16 Gen4 off the CPU, x16 Gen3 (electrically x4) off the chipset, 2 M.2, 2.5G LAN |
-| RAM | 32 GB DDR4 dual channel (4 slots, up to 128 GB) |
-| Host GPU | PCYes Radeon RX 550 4GB — `amdgpu`, this is the one that draws KDE |
-| VM GPU | Gainward RTX 3090 24GB — bound to `vfio-pci`, passed through to the Windows VM |
+| RAM | 64 GB DDR4 dual channel (4 x 16 GB, up to 128 GB) |
+| GPU | Gainward RTX 3090 24GB — draws KDE on both monitors, over DisplayPort |
 | SSD | Corsair MP700 ELITE 932 GB NVMe Gen4 |
 | PSU | 850 W 80 Plus Gold |
 | Case | PCYes Forcefield Mini Black Vulcan (mini tower, GPU up to 310 mm) |
 | Monitors | ASUS XG27ACS 2560x1440@180Hz (landscape) + LG UltraGear 2560x1440 (portrait) |
 
-**Two GPUs on purpose.** The RedM client does not get past the anticheat under Wine, so the game
-runs in a Windows VM with a real GPU. A GPU passed through with `vfio` disappears from the host —
-hence the RX 550: it is what keeps Linux on screen while the 3090 stays dedicated to the VM. The
-3090 has a 2.7-slot cooler and physically blocks the slot below it, so the RX 550 hangs off a 20 cm
-PCIe 3.0 x16 riser with a 90° plug.
-
-`configure_nvidia()` in the [dotfiles](https://github.com/eualexandrerrr/dotfiles) and
-`kernel-nvidia` in `packages.txt` are valid while the 3090 still draws the host; when it moves to
-`vfio-pci`, both go away and binding by ID takes over (`10de:2204,10de:1aef`).
+The [dotfiles](https://github.com/eualexandrerrr/dotfiles) then install the CachyOS kernel and make it the
+default boot entry; the `linux-zen` installed here stays in the menu as a fallback.
 
 ## Requirements
 
