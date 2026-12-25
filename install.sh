@@ -811,7 +811,7 @@ systemctl enable systemd-boot-update.service
 
 cat > /boot/loader/loader.conf <<LOADER
 default arch.conf
-timeout 3
+timeout 1
 console-mode max
 editor no
 LOADER
