@@ -112,9 +112,9 @@ Para ignorar a proteção e apagar o disco inteiro — disco novo, ou recomeço 
 WIPE_ALL=1 bash install.sh
 ```
 
-O modo automático **recusa** `WIPE_ALL`, e também recusa um disco que já tenha partições mas nenhuma
-protegida: ninguém está olhando a tela no modo automático, e dez segundos não são aviso suficiente
-para destruir dados.
+O modo automático **recusa** um disco que já tenha partições mas nenhuma protegida: ninguém está
+olhando a tela, e dez segundos não são aviso suficiente para destruir dados. Só com o pedido
+escrito, `AUTO=1 WIPE_ALL=1 bash install.sh`, ele apaga o disco inteiro sem perguntar.
 
 ## Antes de instalar
 
@@ -242,7 +242,8 @@ Daí em diante roda sozinho. O grosso do tempo é o `pacstrap` baixando cerca de
 
 ### 6. Depois do reboot
 
-Tire o pendrive e logue como o usuário que você criou. O instalador já deixou os dotfiles
+Escolha o disco no boot e logue como o usuário que você criou. O pendrive pode ficar espetado: os
+dotfiles procuram nele a chave das credenciais. O instalador já deixou os dotfiles
 clonados e um `PROXIMOS-PASSOS.txt` no home:
 
 ```bash
@@ -264,7 +265,7 @@ Não pergunta nada. Serve pra reinstalar a mesma máquina sem digitar:
 | o quê | de onde vem |
 |:--|:--|
 | Disco | o maior disco interno (não removível, não USB), fora o que carrega o live e o pendrive de configuração. Um só disco interno = ele. **Se o disco já tiver partições e nenhuma protegida, ele para** em vez de apagar |
-| Hostname, usuário | `HOSTNAME_DEFAULT` e `USERNAME_DEFAULT` do topo do script (`RRR`, `alexandre`), ou `myarch.conf` |
+| Hostname, usuário | `HOSTNAME_DEFAULT` e `USERNAME_DEFAULT` do topo do script (`RRR`, `Alexandre`), ou `myarch.conf` |
 | Senha | `PASSWORD_HASH` (usuário e root com a mesma). Sem hash, pergunta a senha uma vez |
 | Aviso | mostra o disco e espera 10 segundos; qualquer tecla cancela |
 | Depois | agenda `myarch-firstboot.service`: no primeiro boot roda `~/.dotfiles/install.sh` no tty1 e reinicia no SDDM |

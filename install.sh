@@ -977,7 +977,7 @@ finish() {
   Pacotes base: ${#BASE_PACKAGES[@]} pedidos, ${#BASE_FALTANDO[@]} faltando
   Avisos: ${#WARNS[@]}
 
-  Reinicie e tire o pendrive.
+  Reinicie pelo disco. O pendrive pode ficar: a chave das credenciais esta nele.
 $( if [[ $AUTO == 1 ]]; then
      printf '  No primeiro boot o install.sh dos dotfiles roda sozinho no tty1\n  (KDE, NVIDIA, pacotes, AUR) e reinicia no SDDM. Nao desligue.'
    else

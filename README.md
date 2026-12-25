@@ -114,9 +114,9 @@ To bypass the protection and wipe the whole disk — a new disk, or a genuine fr
 WIPE_ALL=1 bash install.sh
 ```
 
-Automatic mode **refuses** `WIPE_ALL`, and it also refuses a disk that already has partitions but
-none of them protected: nobody is watching the screen in automatic mode, and ten seconds is not
-warning enough to destroy data.
+Automatic mode **refuses** a disk that already has partitions but none of them protected: nobody is
+watching the screen, and ten seconds is not warning enough to destroy data. Only when asked in
+writing, `AUTO=1 WIPE_ALL=1 bash install.sh`, does it erase the whole disk without asking.
 
 ## Before installing
 
@@ -245,7 +245,8 @@ From there on it runs by itself. Most of the time is `pacstrap` downloading abou
 
 ### 6. After the reboot
 
-Remove the USB stick and log in as the user you created. The installer already left the dotfiles
+Boot from the disk and log in as the user you created. The USB stick can stay plugged in: the
+dotfiles look for the credentials key on it. The installer already left the dotfiles
 cloned and a `PROXIMOS-PASSOS.txt` in the home directory:
 
 ```bash
@@ -267,7 +268,7 @@ It asks nothing. It is meant for reinstalling the same machine without typing:
 | what | where it comes from |
 |:--|:--|
 | Disk | the largest internal disk (not removable, not USB), excluding the one carrying the live system and the configuration stick. A single internal disk = that one. **If the disk already has partitions and none of them is protected, it stops** instead of erasing |
-| Hostname, user | `HOSTNAME_DEFAULT` and `USERNAME_DEFAULT` from the top of the script (`RRR`, `alexandre`), or `myarch.conf` |
+| Hostname, user | `HOSTNAME_DEFAULT` and `USERNAME_DEFAULT` from the top of the script (`RRR`, `Alexandre`), or `myarch.conf` |
 | Password | `PASSWORD_HASH` (user and root get the same one). Without a hash, it asks for the password once |
 | Warning | shows the disk and waits 10 seconds; any key cancels |
 | Afterwards | schedules `myarch-firstboot.service`: on the first boot it runs `~/.dotfiles/install.sh` on tty1 and reboots into SDDM |
